@@ -93,7 +93,7 @@ test("shelf feed lists readable documents from that location with a next-page li
 
   const listUrl = new URL(calls[0].url);
   assert.equal(listUrl.searchParams.get("location"), "later");
-  assert.equal(listUrl.searchParams.get("limit"), "50");
+  assert.equal(listUrl.searchParams.get("limit"), "25");
   assert.equal(listUrl.searchParams.get("pageCursor"), null);
   assert.equal(calls[0].headers.Authorization, "Token rw-token");
 });

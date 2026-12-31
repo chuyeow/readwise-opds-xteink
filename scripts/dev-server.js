@@ -14,7 +14,7 @@ createServer(async (req, res) => {
   const shelfMatch = /^\/opds\/([^/]+)$/.exec(url.pathname);
 
   let response;
-  if (url.pathname === "/opds") {
+  if (url.pathname === "/" || url.pathname === "/opds") {
     response = await opds(request);
   } else if (bookMatch) {
     url.searchParams.set("file", decodeURIComponent(bookMatch[1]));

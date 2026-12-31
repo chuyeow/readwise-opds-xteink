@@ -11,7 +11,6 @@ const SHELVES = [
   { location: "archive", title: "Archive" }
 ];
 
-const WORDS_PER_MINUTE = 250;
 const ACQUISITION_FEED_TYPE = "application/atom+xml;profile=opds-catalog;kind=acquisition";
 const NAVIGATION_FEED_TYPE = "application/atom+xml;profile=opds-catalog;kind=navigation";
 
@@ -77,19 +76,16 @@ ${docs.map((doc) => feedEntry(doc, baseUrl)).join("\n")}
 `;
 }
 
+// No <summary>: CrossPoint 2.x keeps up to 500 characters of it per entry in RAM,
+// and the X3 then fails the whole feed with "Failed to parse feed".
+// https://github.com/crosspoint-reader/crosspoint-reader/issues/4369
 function feedEntry(doc, baseUrl) {
   const author = doc.author || doc.site_name;
-  const summary = entrySummary(doc);
 
   return `  <entry>
     <title>${escapeXml(doc.title?.trim() || "Untitled")}</title>
     <id>urn:readwise:${escapeXml(doc.id)}</id>
     <updated>${escapeXml(doc.saved_at)}</updated>
-    ${author ? `<author><name>${escapeXml(author)}</name></author>\n    ` : ""}${summary ? `<summary type="text">${escapeXml(summary)}</summary>\n    ` : ""}<link rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" href="${escapeXml(bookUrl(baseUrl, doc.id))}"/>
+    ${author ? `<author><name>${escapeXml(author)}</name></author>\n    ` : ""}<link rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" href="${escapeXml(bookUrl(baseUrl, doc.id))}"/>
   </entry>`;
-}
-
-function entrySummary(doc) {
-  const minutes = doc.word_count ? `${Math.max(1, Math.round(doc.word_count / WORDS_PER_MINUTE))} min` : null;
-  return [doc.site_name, minutes, doc.summary].filter(Boolean).join(" · ");
 }

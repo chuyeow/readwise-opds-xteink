@@ -43,13 +43,23 @@ test("buildFeed emits an OPDS acquisition feed with one EPUB link per document",
   assert.doesNotMatch(xml, /rel="next"/);
 });
 
-test("buildFeed escapes markup and leads the summary with site and reading time", () => {
+test("buildFeed escapes markup in titles", () => {
+  const xml = buildFeed({
+    shelf: shortlist,
+    docs: [{ ...article, title: "Q&A: <sometimes> it's fine" }],
+    baseUrl,
+    nextCursor: null,
+    updated: "2026-10-24T00:00:00Z"
+  });
+
+  assert.match(xml, /<title>Q&amp;A: &lt;sometimes&gt; it&apos;s fine<\/title>/);
+});
+
+test("buildFeed leaves summaries out: CrossPoint 2.x keeps them in RAM and the X3 runs out", () => {
   const xml = buildFeed({ shelf: shortlist, docs: [article], baseUrl, nextCursor: null, updated: "2026-10-24T00:00:00Z" });
 
-  assert.match(
-    xml,
-    /<summary type="text">Hamel&apos;s Blog · 3 min · Claude’s eval tool can uncover useful issues &lt;sometimes&gt; &amp; more.<\/summary>/
-  );
+  assert.doesNotMatch(xml, /<summary|<content/);
+  assert.doesNotMatch(xml, /auto eval tool can uncover|useful issues/);
 });
 
 test("buildFeed links the next page by Readwise cursor", () => {

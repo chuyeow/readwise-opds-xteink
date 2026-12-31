@@ -33,7 +33,7 @@ X3 (CrossPoint) ──OPDS/HTTPS + Basic auth──▶ Vercel function ──▶
 ```
 
 - `/opds` – navigation feed: Shortlist, Later, Archive.
-- `/opds/<shelf>` – acquisition feed, 50 entries a page, `rel="next"` paging on
+- `/opds/<shelf>` – acquisition feed, 25 entries a page, `rel="next"` paging on
   Reader's own cursor.
 - `/opds/books/<id>.epub` – fetch `html_content`, clean it to XHTML, transcode
   images, zip an EPUB 3 (with NCX fallback). Built per request; nothing stored.
@@ -46,7 +46,7 @@ Read from CrossPoint's source rather than assumed:
 
 | Finding | Consequence |
 | --- | --- |
-| OPDS parser keeps at most ~62 entries per page | 50 per page |
+| OPDS parser keeps at most ~62 entries per page, and 2.x also keeps each `<summary>` in RAM: 50 entries can exhaust the X3 ("Failed to parse feed", [#4369](https://github.com/crosspoint-reader/crosspoint-reader/issues/4369)) | 25 per page, no summaries |
 | Acquisition = `opds-spec.org/acquisition` rel + `application/epub+zip`; a `.epub` path is preferred | open-access rel, `/opds/books/<id>.epub` |
 | Basic auth only, sent only when username and password are both set | HTTP Basic, constant-time compare |
 | X3 panel is 528×792 | images fit inside 528×792 |

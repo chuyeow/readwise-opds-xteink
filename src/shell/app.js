@@ -5,7 +5,7 @@ import { buildFeed, buildNavigationFeed, findShelf, isReadable } from "../core/f
 import { fetchEpubImages } from "./images.js";
 import { createReadwiseClient, ReadwiseError } from "./readwise.js";
 
-const FEED_PAGE_SIZE = 50; // CrossPoint holds at most ~62 entries per page
+const FEED_PAGE_SIZE = 25; // 50 can exhaust the X3's memory on CrossPoint 2.x
 const MAX_IMAGES = 40;
 const ACQUISITION_CONTENT_TYPE = "application/atom+xml;profile=opds-catalog;kind=acquisition; charset=utf-8";
 const NAVIGATION_CONTENT_TYPE = "application/atom+xml;profile=opds-catalog;kind=navigation; charset=utf-8";

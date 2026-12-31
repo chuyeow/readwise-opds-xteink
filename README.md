@@ -13,8 +13,8 @@ any article as an EPUB built on the fly: cleaned XHTML, images as grayscale
 baseline JPEGs sized for the X3's 528×792 panel, the preview image as cover.
 Runs as two serverless functions on Vercel; stores nothing.
 
-- `/opds` – menu: Shortlist, Later, Archive (HTTP Basic auth throughout)
-- `/opds/shortlist`, `/opds/later`, `/opds/archive` – 50 per page, newest saved
+- `/opds` (or just `/`) – menu: Shortlist, Later, Archive (HTTP Basic auth throughout)
+- `/opds/shortlist`, `/opds/later`, `/opds/archive` – 25 per page, newest saved
   first (Reader's order)
 - `/opds/books/<id>.epub` – one article as EPUB
 
@@ -42,7 +42,7 @@ Taken on an Xteink X3 running CrossPoint 1.6.5.
     </td>
     <td width="50%" valign="top">
       <img src="docs/screenshots/4-shortlist.png" alt="Shortlist feed listing article titles and authors">
-      <br><sub><b>Shortlist.</b> Articles with their authors, 50 to a page. Download fetches the article as an EPUB.</sub>
+      <br><sub><b>Shortlist.</b> Articles with their authors, 25 to a page. Download fetches the article as an EPUB.</sub>
     </td>
   </tr>
 </table>
@@ -68,7 +68,8 @@ password. Optional `BASE_URL` overrides the origin used in feed links.
 ## Reader
 
 CrossPoint: Settings → Connectivity → OPDS Servers → Add Server, URL
-`https://<your-project>.vercel.app/opds` plus the username and password. Easier
+`https://<your-project>.vercel.app` plus the username and password. Type the
+`https://`: CrossPoint assumes `http://` without it. Easier
 from a computer: put the reader in File Transfer mode, open
 `http://crosspoint.local/settings`, and use the OPDS Servers card. Then Home →
 OPDS Browser.
